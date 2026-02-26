@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TrustLens Security Scanner</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<h1>🔐 TrustLens Security Scanner</h1>
+
+<input type="text" id="urlInput" placeholder="Enter website URL (https://example.com)">
+<button onclick="scanWebsite()">Scan</button>
+
+<div class="loading" id="loading">Scanning...</div>
+
+<div id="results" class="results-card" style="display:none;">
+
+    <div class="score-section">
+        <div class="score-circle" id="scoreCircle">
+            <span id="scoreValue">0</span>
+        </div>
+        <div class="score-meta">
+            <h2 id="summaryText"></h2>
+            <p><strong>Assessment Time:</strong> <span id="timestampText"></span></p>
+        </div>
+        <button onclick="downloadPDF()">Download PDF Report</button>
+
+    </div>
+
+    <div class="severity-breakdown">
+        <div class="sev high">High: <span id="highCount">0</span></div>
+        <div class="sev medium">Medium: <span id="mediumCount">0</span></div>
+        <div class="sev low">Low: <span id="lowCount">0</span></div>
+    </div>
+
+    <h3>Identified Issues</h3>
+    <div id="issuesContainer"></div>
+
+    <h3>Executive Analysis</h3>
+    <p id="narrativeText"></p>
+
+</div>
+<!-- Recommendation Modal -->
+<div id="recommendationModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <h3>Remediation Recommendation</h3>
+        <p id="modalText"></p>
+    </div>
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
